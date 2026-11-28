@@ -48,3 +48,15 @@ Rules:
 - If a task needs MercadoLibre search results or listing details, call the meli-proxy before scraping by hand.
 - Use `GET https://meli.litoral.lat/search?q=<query>&page=1` or `GET https://meli.litoral.lat/item/<MLA id>`. Both return JSON.
 - It answers only on the owner's Tailscale devices. Each `page` above 1 adds up to 15 s.
+
+# Forgejo (git.litoral.lat)
+
+- If a repo's `origin` points at `git.litoral.lat`, use `tea` for forge work instead of `gh`. `gh` only talks to GitHub.
+- This applies whenever a skill says `gh`. Map `gh pr create` to `tea pr create --title ... --description-file - --base <base>`.
+- Map `gh pr view`/`list`/`checkout` to `tea pr <n>`, `tea pr list`, `tea pr checkout <n>`. Map `gh issue` to `tea issue`.
+- Post a PR or issue comment with `tea comment <n> "<body>"`.
+- For anything else, call the Forgejo API (Gitea-compatible, `/api/v1`) with `tea api <endpoint>`. Example: `tea api repos/{owner}/{repo}/pulls/<n>/reviews`.
+- Forgejo has no GraphQL. Replace any `gh api graphql` step with the REST endpoint it needs.
+- Clone with `https://git.litoral.lat/<owner>/<repo>.git`. The `tea` credential helper authenticates HTTPS without a prompt.
+- If SSH fails with "Permission denied", switch to the HTTPS URL. Do not ask for a key passphrase.
+- If `tea whoami` fails, stop and ask the user to run `tea login add`. Do not fall back to scraping the web UI.
