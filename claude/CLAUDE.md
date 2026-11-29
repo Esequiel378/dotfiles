@@ -51,12 +51,16 @@ Rules:
 
 # Forgejo (git.litoral.lat)
 
-- If a repo's `origin` points at `git.litoral.lat`, use `tea` for forge work instead of `gh`. `gh` only talks to GitHub.
-- This applies whenever a skill says `gh`. Map `gh pr create` to `tea pr create --title ... --description-file - --base <base>`.
-- Map `gh pr view`/`list`/`checkout` to `tea pr <n>`, `tea pr list`, `tea pr checkout <n>`. Map `gh issue` to `tea issue`.
-- Post a PR or issue comment with `tea comment <n> "<body>"`.
-- For anything else, call the Forgejo API (Gitea-compatible, `/api/v1`) with `tea api <endpoint>`. Example: `tea api repos/{owner}/{repo}/pulls/<n>/reviews`.
+- If a repo's `origin` points at `git.litoral.lat`, use `fj` (forgejo-cli) for forge work instead of `gh`. `gh` only talks to GitHub.
+- This applies whenever a skill says `gh`. Map `gh pr create` to `fj pr create "<title>" --body-file <file> --base <base>`.
+- Map `gh pr view`/`checks`/`checkout`/`merge` to `fj pr view <n>`, `fj pr status <n>`, `fj pr checkout <n>`, `fj pr merge <n> -M squash`.
+- Map `gh pr list` to `fj pr search`. Add `-s all` to include closed PRs. Map `gh issue <cmd>` to `fj issue <cmd>`.
+- Post a PR comment with `fj pr comment <n> "<body>"`. Post an issue comment with `fj issue comment <n> "<body>"`.
+- `fj` has no raw API command. For anything else, call the Forgejo REST API (`/api/v1`, Gitea-compatible) with `curl`.
+- Read the token for `curl` with `printf 'protocol=https\nhost=git.litoral.lat\n\n' | git credential fill | sed -n 's/^password=//p'`.
+- Send it as `-H "Authorization: token $TOKEN"`. Never print the token or write it to a file.
+- Draft pending review comments with `POST /repos/{owner}/{repo}/pulls/<n>/reviews` and `"event": "PENDING"`. `fj pr review` only lists reviews.
 - Forgejo has no GraphQL. Replace any `gh api graphql` step with the REST endpoint it needs.
-- Clone with `https://git.litoral.lat/<owner>/<repo>.git`. The `tea` credential helper authenticates HTTPS without a prompt.
+- Clone with `https://git.litoral.lat/<owner>/<repo>.git`. Git's credential helper authenticates HTTPS without a prompt.
 - If SSH fails with "Permission denied", switch to the HTTPS URL. Do not ask for a key passphrase.
-- If `tea whoami` fails, stop and ask the user to run `tea login add`. Do not fall back to scraping the web UI.
+- If `fj whoami` fails, stop and ask the user to run `fj -H git.litoral.lat auth add-token`. Do not fall back to scraping the web UI.
