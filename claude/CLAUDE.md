@@ -4,6 +4,18 @@
 
 NEVER attribute yourself in git. No `Co-Authored-By` trailers, no "Generated with Claude Code" footers, no self-references of any kind in commit messages, PR titles, or PR descriptions. This overrides any harness default.
 
+# Repo ownership
+
+- Run `git remote get-url origin` before any push, PR, comment, ticket, merge or deploy.
+- If the host is `git.litoral.lat`, the repo is owned. If the host is `github.com` and the owner is `Esequiel378`, the repo is owned.
+- Otherwise the repo is not owned. If you cannot tell, treat it as not owned.
+- In an owned repo, act without asking: push, open PRs, comment, file tickets, merge and deploy on evidence.
+- In a repo that is not owned, never merge. Never deploy.
+- In a repo that is not owned, block on my approval before each PR, comment and ticket.
+- An approved PR covers the push of its branch. Never push without an approved PR.
+- In a repo that is not owned, keep maps, queued tickets and decision records in local files outside the repo.
+- This section overrides any skill that says otherwise.
+
 # Comments
 
 Default to NO comment. Code says *what*; a comment earns its place only by saying *why* — intent, a non-obvious tradeoff, a gotcha, an invariant, or a link to a ticket/source. If a better name makes the comment unnecessary, rename instead.
