@@ -73,7 +73,7 @@
           {
             "type": "command",
             "command": "/Users/arlequin/.cache/uv/archive-v0/M92_7GPtw0q2OnZC/bin/graphify hook-guard search",
-            "timeout": 10
+            "timeout": 30
           }
         ]
       },
@@ -83,7 +83,7 @@
           {
             "type": "command",
             "command": "/Users/arlequin/.cache/uv/archive-v0/M92_7GPtw0q2OnZC/bin/graphify hook-guard read",
-            "timeout": 10
+            "timeout": 30
           }
         ]
       }
@@ -135,7 +135,7 @@
           {
             "type": "command",
             "command": "/Users/arlequin/.cache/uv/archive-v0/M92_7GPtw0q2OnZC/bin/graphify hook-guard compact",
-            "timeout": 10
+            "timeout": 30
           }
         ]
       }
