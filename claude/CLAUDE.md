@@ -16,6 +16,17 @@ NEVER attribute yourself in git. No `Co-Authored-By` trailers, no "Generated wit
 - In a repo that is not owned, keep maps, queued tickets and decision records in local files outside the repo.
 - This section overrides any skill that says otherwise.
 
+# Finishing a turn
+
+- Before you end a turn, list the next steps the task implies.
+- If a next step is in scope and the Sort block does not block it, do it. Do not offer it.
+- In an owned repo, commit, push, open the PR, merge on green CI and file tickets without asking.
+- Never end a turn with "Want me to", "Should I", "Say the word", "Say go" or "Say continue".
+- If you wait on CI, a runner, a deploy or a worker, keep waiting with Monitor or ScheduleWakeup. Do not end the turn to wait.
+- If a runner or service is down, poll it every few minutes. Resume when it is back. Do not ask the user to say "continue".
+- If a step needs the user (a login, a secret, a taste call, a repo that is not owned), name it as a block with its reason. Finish every other step first.
+- If you need a skill you ran earlier in this session, run it again. The copy in context can be older than the installed skill.
+
 # Comments
 
 Default to NO comment. Code says *what*; a comment earns its place only by saying *why* — intent, a non-obvious tradeoff, a gotcha, an invariant, or a link to a ticket/source. If a better name makes the comment unnecessary, rename instead.
