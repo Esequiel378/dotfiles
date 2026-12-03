@@ -39,6 +39,7 @@ link "$DOTFILES/claude/CLAUDE.md"            "$DEST/CLAUDE.md"
 link "$DOTFILES/claude/RTK.md"               "$DEST/RTK.md"
 link "$DOTFILES/claude/hooks/rtk.sh"         "$DEST/hooks/rtk.sh"
 link "$DOTFILES/claude/hooks/notify.sh"      "$DEST/hooks/notify.sh"
+link "$DOTFILES/claude/hooks/offer-guard.js" "$DEST/hooks/offer-guard.js"
 link "$DOTFILES/claude/hooks/statusline.sh"  "$DEST/hooks/statusline.sh"
 
 # The vault MCP on zx (tailnet only). Re-runnable: remove first, then add.
