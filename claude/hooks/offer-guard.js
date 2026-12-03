@@ -18,9 +18,17 @@ const lastAssistantText = input => {
   return ''
 }
 
+// Drafts (an email, a message to send) sit in code fences, blockquotes or between --- rules;
+// a question inside one is the draft's, not an offer to the user.
+const ownWords = text => text
+  .replace(/```[\s\S]*?```/g, '')
+  .replace(/^>.*$/gm, '')
+  .split(/^[ \t]*(?:---|\*\*\*|___)[ \t]*$/m)
+  .pop()
+
 const check = input => {
   if (input.stop_hook_active) return null
-  const tail = lastAssistantText(input).slice(-600)
+  const tail = ownWords(lastAssistantText(input)).slice(-600)
   const hit = tail.match(OFFER)
   if (!hit) return null
   return {

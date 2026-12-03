@@ -21,3 +21,16 @@ test('lets a plain report through', () => {
 test('never blocks twice in a row', () => {
   assert.equal(check({ ...msg('Want me to merge it?'), stop_hook_active: true }), null)
 })
+
+test('ignores offers inside drafted text', () => {
+  const email = 'Hi,\n\n3. Is there anything I need to do, or should I just wait?\n\nBest,\nE'
+  for (const m of [
+    `Here's the draft:\n\n---\n\n${email}\n\n---\n\nCheck your deadline before you send it.`,
+    `Draft:\n\n\`\`\`\n${email}\n\`\`\`\n\nSend it today.`,
+    `Draft:\n\n> Should I just wait?\n\nSend it today.`,
+  ]) assert.equal(check(msg(m)), null, m)
+})
+
+test('still blocks an offer after drafted text', () => {
+  assert.equal(check(msg('Draft:\n\n---\n\nHi\n\n---\n\nWant me to send it?'))?.decision, 'block')
+})
