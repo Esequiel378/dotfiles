@@ -76,3 +76,8 @@ Rules:
 - Clone with `https://git.litoral.lat/<owner>/<repo>.git`. Git's credential helper authenticates HTTPS without a prompt.
 - If SSH fails with "Permission denied", switch to the HTTPS URL. Do not ask for a key passphrase.
 - If `fj whoami` fails, stop and ask the user to run `fj -H git.litoral.lat auth add-token`. Do not fall back to scraping the web UI.
+
+# Documents and visuals
+
+- Never use Claude Docs or the `anthropic-skills:docs` skill unless I name a Claude Doc.
+- For reports, mockups or visuals, use HTML. In Orca, use `orca-chat-visuals`.
