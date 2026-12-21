@@ -80,7 +80,8 @@ Rules:
 # Documents and visuals
 
 - Never use Claude Docs or the `anthropic-skills:docs` skill unless I name a Claude Doc.
-- For reports, mockups or visuals, use HTML. In Orca, use `orca-chat-visuals`.
+- For reports, mockups or visuals, use HTML.
 - If an Artifact tool exists, publish HTML with it. Show the link.
+- If no Artifact tool exists and the session runs in Orca, use `orca-chat-visuals`.
 - If no visual tool exists, write the HTML to a local file outside the repo.
 - Open the file with `open <path>`. Show its path.
