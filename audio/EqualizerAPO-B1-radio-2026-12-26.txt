@@ -1,0 +1,8 @@
+Preamp: -6 dB
+# Include: example.txt
+GraphicEQ: 25 0; 40 0; 63 0; 100 0; 160 0; 250 0; 400 0; 630 0; 1000 0; 1600 0; 2500 0; 4000 0; 6300 0; 10000 0; 16000 0
+Filter: ON HP Fc 70 Hz
+Filter: ON PK Fc 250 Hz Gain -2 dB Q 1
+Filter: ON PK Fc 3000 Hz Gain 1.5 dB Q 1
+# VSTPlugin: Library "C:\Program Files\VSTPlugins\ReaPlugs\reafir_standalone.dll"
+# VSTPlugin: Library "C:\Program Files\VSTPlugins\rnnoise_stereo.dll" ChunkData "VkMyId8AAAA8P3htbCB2ZXJzaW9uPSIxLjAiIGVuY29kaW5nPSJVVEYtOCI/PiA8Uk5Ob2lzZT48UEFSQU0gaWQ9Im1peCIgdmFsdWU9IjEuMCIvPjxQQVJBTSBpZD0idmFkX2dyYWNlX3BlcmlvZCIgdmFsdWU9IjIwLjAiLz48UEFSQU0gaWQ9InZhZF9yZXRyb2FjdGl2ZV9ncmFjZV9wZXJpb2QiIHZhbHVlPSIwLjAiLz48UEFSQU0gaWQ9InZhZF90aHJlc2hvbGQiIHZhbHVlPSIwLjAiLz48L1JOTm9pc2U+AA=="
