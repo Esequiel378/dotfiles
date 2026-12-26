@@ -1,0 +1,8 @@
+Configuración de audio — 26 de diciembre de 2026
+
+Voicemeeter Banana
+A1: MiniFuse (parlantes y dispositivo principal).
+A2: Realtek HD Audio 2nd output (auriculares directamente al PC).
+Menú: Auto Restart Audio Engine (All Device) activado.
+
+Prueba: tras desconectar y reconectar, el audio volvió solo en unos segundos.
