@@ -35,3 +35,7 @@ Rules:
 - Clone with `https://git.litoral.lat/<owner>/<repo>.git`. Git's credential helper authenticates HTTPS without a prompt.
 - If SSH fails with "Permission denied", switch to the HTTPS URL. Do not ask for a key passphrase.
 - If `fj whoami` fails, stop and ask the user to run `fj -H git.litoral.lat auth add-token`. Do not fall back to scraping the web UI.
+
+# Launching Chrome
+
+- If a script launches Chrome, use `~/.local/share/zanni-trial/chrome/chrome-for-agents`. Never launch `/Applications/Google Chrome.app`.

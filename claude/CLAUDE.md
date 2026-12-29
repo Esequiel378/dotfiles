@@ -96,3 +96,7 @@ Rules:
 - If no Artifact tool exists and the session runs in Orca, use `orca-chat-visuals`.
 - If no visual tool exists, write the HTML to a local file outside the repo.
 - Open the file with `open <path>`. Show its path.
+
+# Launching Chrome
+
+- If a script launches Chrome, use `~/.local/share/zanni-trial/chrome/chrome-for-agents`. Never launch `/Applications/Google Chrome.app`.
